@@ -188,3 +188,8 @@ class StudentTicket(Ticket):
         if event_name == "Orangutan Festival":
             return f"{self.describe()} -> Festival perk: student research poster showcase access."
         return f"{self.describe()} -> Trail maintenance: field observation notes session."
+
+# [R6] Polymorphism loop calling price() & describe() across Ticket subclasses
+def summarize_ticket_rates(tickets: list[Ticket]) -> list[str]:
+    """Return formatted descriptions and prices polymorphically for a list of tickets."""
+    return [f"{ticket.describe()} -> Final Price: RM {ticket.price():.2f}" for ticket in tickets]
